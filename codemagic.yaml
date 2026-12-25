@@ -7,12 +7,35 @@ workflows:
       xcode: latest
     scripts:
       - name: Restore icon
-        script: base64 -D -i MosabCompany/Assets.xcassets/AppIcon.appiconset/icon-1024.png.b64 -o MosabCompany/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+        script: |
+          set -euo pipefail
+          base64 -D -i MosabCompany/Assets.xcassets/AppIcon.appiconset/icon-1024.png.b64 -o MosabCompany/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          ls -lh MosabCompany/Assets.xcassets/AppIcon.appiconset/icon-1024.png
       - name: Build unsigned
         script: |
+          set -euo pipefail
           xcodebuild -project MosabCompany.xcodeproj -scheme MosabCompany -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          echo "=== Build products ==="
+          ls -la build/Build/Products/Release-iphoneos/ || true
+          find build/Build/Products -maxdepth 3 -print || true
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
-          mkdir -p Payload && cp -R "$APP" Payload/
-          zip -r MosabCompany-unsigned.ipa Payload
+          if [ -z "$APP" ] || [ ! -d "$APP" ]; then
+            echo "ERROR: no .app found in build/Build/Products/Release-iphoneos"
+            exit 1
+          fi
+          echo "App bundle: $APP"
+          ls -la "$APP"
+          rm -rf Payload MosabCompany-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry MosabCompany-unsigned.ipa Payload
+          SIZE=$(stat -f%z MosabCompany-unsigned.ipa)
+          echo "IPA size: $SIZE bytes"
+          ls -lh MosabCompany-unsigned.ipa
+          if [ "$SIZE" -le 102400 ]; then
+            echo "ERROR: IPA is $SIZE bytes (<=100KB), build product is missing or empty"
+            exit 1
+          fi
+          unzip -l MosabCompany-unsigned.ipa | head -30
     artifacts:
       - MosabCompany-unsigned.ipa
