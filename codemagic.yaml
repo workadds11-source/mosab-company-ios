@@ -25,7 +25,7 @@ workflows:
           fi
           echo "App bundle: $APP"
           ls -la "$APP"
-          rm -rf Payload MosabCompany-unsigned.ipa
+          rm -rf Payload MosabCompany-unsigned.ipa MosabCompany-unsigned.zip
           mkdir -p Payload
           cp -R "$APP" Payload/
           zip -qry MosabCompany-unsigned.ipa Payload
@@ -37,5 +37,8 @@ workflows:
             exit 1
           fi
           unzip -l MosabCompany-unsigned.ipa | head -30
+          cp MosabCompany-unsigned.ipa MosabCompany-unsigned.zip
+          ls -lh MosabCompany-unsigned.zip
     artifacts:
       - MosabCompany-unsigned.ipa
+      - MosabCompany-unsigned.zip
