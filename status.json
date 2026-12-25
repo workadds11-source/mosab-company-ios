@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T03:17:00+03:00",
+  "updatedAt": "2026-12-25T05:51:00+03:00",
   "departments": [
     {
       "id": "manager",
@@ -8,40 +8,34 @@
       "nextStep": "مراجعة لوحة الموافقات."
     },
     {
+      "id": "apps",
+      "status": "شغال",
+      "summary": "مدير فرع جازان بُني عبر Codemagic ووُقّع وثُبّت وشغال، ومصعب يجرّبه ويجهّز تعديلاته. تطبيق الشركة مثبت والمزامنة المباشرة شغالة، وإعادة تصميم المكتب مدفوعة وتنتظر إعادة البناء والاعتماد.",
+      "nextStep": "استلام تعديلات مصعب على جازان وإعادة بناء تطبيق الشركة لاعتماد التصميم."
+    },
+    {
+      "id": "nocturne",
+      "status": "شغال",
+      "summary": "قناة النوم شغالة: شورت يومي وفيديو طويل كل يومين إلى ثلاثة، بموافقة مصعب قبل النشر.",
+      "nextStep": "فيديو اليوم ومتابعة الميزات المتقدمة."
+    },
+    {
       "id": "strange",
       "status": "واقف",
       "summary": "النشر واقف بأمر مصعب منذ 24 ديسمبر. حلقة Roanoke جاهزة وغير منشورة، ودبلجة Bonnie & Clyde غير مؤهلة.",
       "nextStep": "لا نشر حتى يقول مصعب استأنف."
     },
     {
-      "id": "nocturne",
-      "status": "شغال",
-      "summary": "شورت يومي وفيديو طويل كل يومين إلى ثلاثة، بموافقة مصعب قبل النشر.",
-      "nextStep": "فيديو اليوم ومتابعة الميزات المتقدمة."
-    },
-    {
       "id": "canva",
       "status": "واقف",
-      "summary": "10 قوالب منشورة كمعرض، طلب Canva Creators قيد المراجعة. العمل واقف منذ 25 ديسمبر حتى يقول مصعب.",
+      "summary": "Bany Studio واقف بأمر مصعب منذ 25 ديسمبر. 10 قوالب منشورة كمعرض، وطلب Canva Creators قيد المراجعة، وحزمة Gumroad جاهزة وغير منشورة.",
       "nextStep": "انتظار أمر الاستئناف."
     },
     {
       "id": "kdp",
       "status": "واقف",
-      "summary": "كتاب Capybara اكتمل ولم يُرفع. المشروع واقف بأمر مصعب.",
+      "summary": "Amazon KDP واقف بأمر مصعب. كتاب Capybara اكتمل ولم يُرفع.",
       "nextStep": "لا عمل حتى الاستئناف."
-    },
-    {
-      "id": "apps",
-      "status": "ينتظر موافقة",
-      "summary": "تطبيق الداشبورد مثبت وشغال. تطبيق Jazan ينتظر بناء IPA عبر GitHub أو Codemagic. تطبيق الشركة صار مرتبطاً مباشرة بالمشاريع.",
-      "nextStep": "إكمال ربط Codemagic أو نجاح بناء GitHub، ودفع مستودع تطبيق الشركة."
-    },
-    {
-      "id": "admin",
-      "status": "ينتظر موافقة",
-      "summary": "طلب إجازة 25 فبراير إلى 16 مارس 2027 أُرسل، وموافقة إدارة الصيانة قيد الانتظار.",
-      "nextStep": "متابعة الموافقة في 31 ديسمبر."
     },
     {
       "id": "coffee",
@@ -52,25 +46,18 @@
   ],
   "employees": [
     {
-      "id": "e1",
-      "status": "واقف",
-      "task": "حلقة Roanoke جاهزة وغير منشورة",
-      "nextStep": "انتظار أمر الاستئناف",
-      "progress": 0
+      "id": "e11",
+      "status": "شغال",
+      "task": "تطبيق الشركة مثبت والمزامنة المباشرة شغالة",
+      "nextStep": "إعادة البناء لاعتماد تصميم المكتب الجديد",
+      "progress": 90
     },
     {
-      "id": "e2",
-      "status": "استراحة",
-      "task": "لا مونتاج جديد أثناء الوقف",
-      "nextStep": "استراحة في الكوفي",
-      "progress": 45
-    },
-    {
-      "id": "e3",
-      "status": "ينتظر موافقة",
-      "task": "دبلجة Bonnie & Clyde غير مؤهلة",
-      "nextStep": "إعادة فحص لاحقة",
-      "progress": 78
+      "id": "e12",
+      "status": "شغال",
+      "task": "مدير فرع جازان مثبت وشغال ومصعب يجرّبه",
+      "nextStep": "تنفيذ تعديلات مصعب بعد التجربة",
+      "progress": 85
     },
     {
       "id": "e4",
@@ -94,6 +81,34 @@
       "progress": 83
     },
     {
+      "id": "e1",
+      "status": "واقف",
+      "task": "حلقة Roanoke جاهزة وغير منشورة",
+      "nextStep": "انتظار أمر الاستئناف",
+      "progress": 0
+    },
+    {
+      "id": "e2",
+      "status": "استراحة",
+      "task": "لا مونتاج جديد أثناء الوقف",
+      "nextStep": "استراحة في الكوفي",
+      "progress": 45
+    },
+    {
+      "id": "e3",
+      "status": "ينتظر موافقة",
+      "task": "دبلجة Bonnie & Clyde غير مؤهلة",
+      "nextStep": "إعادة فحص لاحقة",
+      "progress": 78
+    },
+    {
+      "id": "e16",
+      "status": "استراحة",
+      "task": "بنك حلقات تاريخية",
+      "nextStep": "استراحة ألعاب",
+      "progress": 45
+    },
+    {
       "id": "e7",
       "status": "واقف",
       "task": "10 قوالب عربية منشورة كمعرض",
@@ -106,6 +121,13 @@
       "task": "حزمة Gumroad جاهزة بسعر 19 دولار",
       "nextStep": "إنشاء الحساب عند الاستئناف",
       "progress": 0
+    },
+    {
+      "id": "e18",
+      "status": "استراحة",
+      "task": "هوية Bany Studio كحلي وذهبي",
+      "nextStep": "استراحة",
+      "progress": 45
     },
     {
       "id": "e9",
@@ -122,27 +144,6 @@
       "progress": 0
     },
     {
-      "id": "e11",
-      "status": "شغال",
-      "task": "تطبيق الشركة المرتبط مباشرة بالمشاريع",
-      "nextStep": "بناء IPA وتوقيعه",
-      "progress": 90
-    },
-    {
-      "id": "e12",
-      "status": "ينتظر موافقة",
-      "task": "IPA تطبيق Jazan",
-      "nextStep": "Codemagic أو GitHub",
-      "progress": 78
-    },
-    {
-      "id": "e13",
-      "status": "ينتظر موافقة",
-      "task": "موافقة إدارة الصيانة على الإجازة",
-      "nextStep": "متابعة 31 ديسمبر",
-      "progress": 78
-    },
-    {
       "id": "e14",
       "status": "شغال",
       "task": "تنظيم موافقات مصعب",
@@ -157,27 +158,6 @@
       "progress": 49
     },
     {
-      "id": "e16",
-      "status": "استراحة",
-      "task": "بنك حلقات تاريخية",
-      "nextStep": "استراحة ألعاب",
-      "progress": 45
-    },
-    {
-      "id": "e17",
-      "status": "استراحة",
-      "task": "موسيقى أصلية هادئة",
-      "nextStep": "كوفي",
-      "progress": 45
-    },
-    {
-      "id": "e18",
-      "status": "استراحة",
-      "task": "هوية Bany Studio كحلي وذهبي",
-      "nextStep": "استراحة",
-      "progress": 45
-    },
-    {
       "id": "e19",
       "status": "شغال",
       "task": "فحص كل مشهد قبل العرض",
@@ -185,52 +165,46 @@
       "progress": 66
     },
     {
-      "id": "e20",
+      "id": "e17",
       "status": "استراحة",
-      "task": "تنظيم الحسابات",
+      "task": "موسيقى أصلية هادئة",
       "nextStep": "كوفي",
       "progress": 45
     }
   ],
   "tasks": [
     {
-      "title": "اعتماد حلقة Roanoke عند استئناف النشر",
-      "department": "The Strange Past",
+      "title": "تعديلات مدير فرع جازان بعد تجربة مصعب",
+      "department": "التطبيقات",
+      "done": false,
+      "needsApproval": false
+    },
+    {
+      "title": "إعادة بناء تطبيق الشركة لاعتماد تصميم المكتب",
+      "department": "التطبيقات",
       "done": false,
       "needsApproval": true
-    },
-    {
-      "title": "إكمال بناء IPA لتطبيق Jazan",
-      "department": "التطبيقات",
-      "done": false,
-      "needsApproval": false
-    },
-    {
-      "title": "دفع مستودع تطبيق الشركة وبناء IPA",
-      "department": "التطبيقات",
-      "done": false,
-      "needsApproval": false
-    },
-    {
-      "title": "متابعة موافقة الإجازة",
-      "department": "الإدارة والإجازة",
-      "done": false,
-      "needsApproval": false
     },
     {
       "title": "موافقة فيديو Nocturne Drift القادم",
       "department": "Nocturne Drift",
       "done": false,
       "needsApproval": true
+    },
+    {
+      "title": "اعتماد حلقة Roanoke عند استئناف النشر",
+      "department": "The Strange Past",
+      "done": false,
+      "needsApproval": true
     }
   ],
   "ideas": [
     {
-      "title": "حلقة تاريخية جديدة بعد الاستئناف",
-      "detail": "موضوع فايرل من بنك الحلقات، لا إنتاج ولا نشر حتى يقول مصعب استأنف.",
-      "department": "The Strange Past",
-      "employeeID": "e1",
-      "score": 88,
+      "title": "اعتماد تصميم مكتب الشركة الجديد",
+      "detail": "إعادة بناء التطبيق في Codemagic وتثبيته لاعتماد مخطط المكتب المرتب.",
+      "department": "التطبيقات",
+      "employeeID": "e11",
+      "score": 94,
       "state": "pending"
     },
     {
@@ -250,11 +224,11 @@
       "state": "pending"
     },
     {
-      "title": "إكمال ربط Codemagic لبناء IPA",
-      "detail": "ربط مستودع Jazan وتشغيل بناء ios-unsigned.",
-      "department": "التطبيقات",
-      "employeeID": "e12",
-      "score": 94,
+      "title": "حلقة تاريخية جديدة بعد الاستئناف",
+      "detail": "موضوع فايرل من بنك الحلقات، لا إنتاج ولا نشر حتى يقول مصعب استأنف.",
+      "department": "The Strange Past",
+      "employeeID": "e1",
+      "score": 88,
       "state": "pending"
     },
     {

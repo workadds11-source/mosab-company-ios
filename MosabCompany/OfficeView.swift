@@ -78,12 +78,11 @@ struct OfficeView: View {
         // normalized rects in the scene canvas
         switch id {
         case "manager":  return CGRect(x: 0.03, y: 0.012, width: 0.94, height: 0.138)
-        case "strange":  return CGRect(x: 0.03, y: 0.165, width: 0.455, height: 0.185)
+        case "apps":     return CGRect(x: 0.03, y: 0.165, width: 0.455, height: 0.185)
         case "nocturne": return CGRect(x: 0.515, y: 0.165, width: 0.455, height: 0.185)
-        case "canva":    return CGRect(x: 0.03, y: 0.365, width: 0.455, height: 0.185)
-        case "kdp":      return CGRect(x: 0.515, y: 0.365, width: 0.455, height: 0.185)
-        case "apps":     return CGRect(x: 0.03, y: 0.565, width: 0.455, height: 0.185)
-        case "admin":    return CGRect(x: 0.515, y: 0.565, width: 0.455, height: 0.185)
+        case "strange":  return CGRect(x: 0.03, y: 0.365, width: 0.455, height: 0.185)
+        case "canva":    return CGRect(x: 0.515, y: 0.365, width: 0.455, height: 0.185)
+        case "kdp":      return CGRect(x: 0.03, y: 0.565, width: 0.455, height: 0.185)
         default:         return CGRect(x: 0.03, y: 0.765, width: 0.94, height: 0.223) // coffee
         }
     }

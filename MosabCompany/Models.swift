@@ -77,12 +77,11 @@ struct EmployeeOverride: Codable {
 enum CompanyData {
     static let departments: [Department] = [
         .init(id:"manager", name:"مكتب مصعب", subtitle:"الإدارة والموافقات", icon:"person.crop.circle.badge.checkmark", color:.yellow, status:.working, summary:"القرارات والموافقات النهائية عند مصعب.", nextStep:"مراجعة لوحة الموافقات.", roomX:0.36, roomY:0.03, roomW:0.28, roomH:0.20),
-        .init(id:"strange", name:"The Strange Past", subtitle:"يوتيوب + تيك توك @bany_015", icon:"play.rectangle.fill", color:.red, status:.stopped, summary:"النشر واقف بأمر مصعب منذ 24 ديسمبر. حلقة Roanoke جاهزة وغير منشورة، ودبلجة Bonnie & Clyde غير مؤهلة.", nextStep:"لا نشر حتى يقول مصعب استأنف.", roomX:0.03, roomY:0.03, roomW:0.30, roomH:0.30),
+        .init(id:"apps", name:"التطبيقات", subtitle:"iOS + IPA", icon:"iphone", color:.blue, status:.working, summary:"مدير فرع جازان بُني عبر Codemagic ووُقّع وثُبّت وشغال، ومصعب يجرّبه ويجهّز تعديلاته. تطبيق الشركة مثبت والمزامنة المباشرة شغالة، وإعادة تصميم المكتب مدفوعة وتنتظر إعادة البناء والاعتماد.", nextStep:"استلام تعديلات مصعب على جازان وإعادة بناء تطبيق الشركة لاعتماد التصميم.", roomX:0.67, roomY:0.37, roomW:0.30, roomH:0.27),
         .init(id:"nocturne", name:"Nocturne Drift", subtitle:"قناة النوم + @baanyfonein", icon:"moon.stars.fill", color:.indigo, status:.working, summary:"شورت يومي وفيديو طويل كل يومين إلى ثلاثة، بموافقة مصعب قبل النشر.", nextStep:"فيديو اليوم ومتابعة الميزات المتقدمة.", roomX:0.67, roomY:0.03, roomW:0.30, roomH:0.30),
+        .init(id:"strange", name:"The Strange Past", subtitle:"يوتيوب + تيك توك @bany_015", icon:"play.rectangle.fill", color:.red, status:.stopped, summary:"النشر واقف بأمر مصعب منذ 24 ديسمبر. حلقة Roanoke جاهزة وغير منشورة، ودبلجة Bonnie & Clyde غير مؤهلة.", nextStep:"لا نشر حتى يقول مصعب استأنف.", roomX:0.03, roomY:0.03, roomW:0.30, roomH:0.30),
         .init(id:"canva", name:"Bany Studio", subtitle:"Canva + Gumroad", icon:"paintpalette.fill", color:.teal, status:.stopped, summary:"10 قوالب منشورة كمعرض، طلب Canva Creators قيد المراجعة. العمل واقف منذ 25 ديسمبر حتى يقول مصعب.", nextStep:"انتظار أمر الاستئناف.", roomX:0.03, roomY:0.37, roomW:0.30, roomH:0.27),
         .init(id:"kdp", name:"Amazon KDP", subtitle:"كتب التلوين", icon:"book.fill", color:.orange, status:.stopped, summary:"كتاب Capybara اكتمل ولم يُرفع. المشروع واقف بأمر مصعب.", nextStep:"لا عمل حتى الاستئناف.", roomX:0.36, roomY:0.27, roomW:0.28, roomH:0.27),
-        .init(id:"apps", name:"التطبيقات", subtitle:"iOS + IPA", icon:"iphone", color:.blue, status:.waiting, summary:"تطبيق الداشبورد مثبت وشغال. تطبيق Jazan ينتظر بناء IPA عبر GitHub أو Codemagic.", nextStep:"إكمال ربط Codemagic أو نجاح بناء GitHub.", roomX:0.67, roomY:0.37, roomW:0.30, roomH:0.27),
-        .init(id:"admin", name:"الإدارة والإجازة", subtitle:"أوراق ومتابعة", icon:"folder.fill", color:.brown, status:.waiting, summary:"طلب إجازة 25 فبراير إلى 16 مارس 2027 أُرسل، وموافقة إدارة الصيانة قيد الانتظار.", nextStep:"متابعة الموافقة في 31 ديسمبر.", roomX:0.20, roomY:0.68, roomW:0.27, roomH:0.24),
         .init(id:"coffee", name:"الكوفي والألعاب", subtitle:"استراحة الفريق", icon:"cup.and.saucer.fill", color:.pink, status:.idle, summary:"الموظفون الواقفون أو في استراحة يجتمعون هنا.", nextStep:"—", roomX:0.53, roomY:0.68, roomW:0.44, roomH:0.24),
     ]
     static func dept(_ id: String) -> Department { departments.first { $0.id == id } ?? departments[0] }
@@ -98,30 +97,28 @@ enum CompanyData {
         .init(id:"e8", name:"فارس", role:"مسؤول المتجر", departmentID:"canva", status:.stopped, task:"حزمة Gumroad جاهزة بسعر 19 دولار", nextStep:"إنشاء الحساب عند الاستئناف", deskX:0.24, deskY:0.48),
         .init(id:"e9", name:"جود", role:"رسامة الكتب", departmentID:"kdp", status:.idle, task:"50 رسمة Capybara مكتملة", nextStep:"استراحة", deskX:0.44, deskY:0.39),
         .init(id:"e10", name:"زياد", role:"ناشر KDP", departmentID:"kdp", status:.stopped, task:"الكتاب لم يُرفع", nextStep:"انتظار الاستئناف", deskX:0.56, deskY:0.39),
-        .init(id:"e11", name:"آدم", role:"مطور iOS", departmentID:"apps", status:.working, task:"تطبيق الشركة الأصلي", nextStep:"بناء IPA وتوقيعه", deskX:0.76, deskY:0.48),
-        .init(id:"e12", name:"مريم", role:"مهندسة البناء", departmentID:"apps", status:.waiting, task:"IPA تطبيق Jazan", nextStep:"Codemagic أو GitHub", deskX:0.88, deskY:0.48),
-        .init(id:"e13", name:"يوسف", role:"مسؤول الإجازات", departmentID:"admin", status:.waiting, task:"موافقة إدارة الصيانة", nextStep:"متابعة 31 ديسمبر", deskX:0.30, deskY:0.79),
+        .init(id:"e11", name:"آدم", role:"مطور iOS", departmentID:"apps", status:.working, task:"تطبيق الشركة مثبت والمزامنة المباشرة شغالة", nextStep:"إعادة البناء لاعتماد تصميم المكتب الجديد", deskX:0.76, deskY:0.48),
+        .init(id:"e12", name:"مريم", role:"مهندسة البناء", departmentID:"apps", status:.working, task:"مدير فرع جازان مثبت وشغال ومصعب يجرّبه", nextStep:"تنفيذ تعديلات مصعب بعد التجربة", deskX:0.88, deskY:0.48),
         .init(id:"e14", name:"دانة", role:"منسقة الاجتماعات", departmentID:"manager", status:.working, task:"تنظيم موافقات مصعب", nextStep:"لوحة المهام", deskX:0.44, deskY:0.13),
         .init(id:"e15", name:"سلطان", role:"محلل الأداء", departmentID:"manager", status:.working, task:"أرقام القنوات الصادقة", nextStep:"تقرير عند الطلب", deskX:0.56, deskY:0.13),
         .init(id:"e16", name:"تالا", role:"كاتبة السكربت", departmentID:"strange", status:.idle, task:"بنك حلقات تاريخية", nextStep:"استراحة ألعاب", deskX:0.08, deskY:0.26),
         .init(id:"e17", name:"بدر", role:"مهندس الصوت", departmentID:"nocturne", status:.idle, task:"موسيقى أصلية هادئة", nextStep:"كوفي", deskX:0.70, deskY:0.26),
         .init(id:"e18", name:"لينا", role:"هوية بصرية", departmentID:"canva", status:.idle, task:"هوية Bany Studio كحلي وذهبي", nextStep:"استراحة", deskX:0.18, deskY:0.57),
         .init(id:"e19", name:"حسام", role:"جودة الفيديو", departmentID:"manager", status:.working, task:"فحص كل مشهد قبل العرض", nextStep:"لا نشر بدون موافقة", deskX:0.50, deskY:0.20),
-        .init(id:"e20", name:"رنا", role:"خدمة العملاء", departmentID:"admin", status:.idle, task:"تنظيم الحسابات", nextStep:"كوفي", deskX:0.38, deskY:0.79),
     ]
 
     static let seedIdeas: [IdeaItem] = [
         .init(title:"حلقة تاريخية جديدة بعد الاستئناف", detail:"موضوع فايرل من بنك الحلقات، لا إنتاج ولا نشر حتى يقول مصعب استأنف.", department:"The Strange Past", employeeID:"e1", score:88),
         .init(title:"فيديو نوم بمشهد مطر جديد", detail:"مشهد ليلي أصلي والمطر نازل لتحت، يعرض على مصعب قبل النشر.", department:"Nocturne Drift", employeeID:"e4", score:96),
         .init(title:"شورت نوم يومي إضافي", detail:"شورت 9:16 مع دعوة للفيديو الكامل ورابطه في الوصف.", department:"Nocturne Drift", employeeID:"e6", score:91),
-        .init(title:"إكمال ربط Codemagic لبناء IPA", detail:"ربط مستودع Jazan وتشغيل بناء ios-unsigned.", department:"التطبيقات", employeeID:"e12", score:94),
+        .init(title:"اعتماد تصميم مكتب الشركة الجديد", detail:"إعادة بناء التطبيق في Codemagic وتثبيته لاعتماد مخطط المكتب المرتب.", department:"التطبيقات", employeeID:"e11", score:94),
         .init(title:"حزمة قوالب عربية جديدة", detail:"واقفة حتى يقول مصعب نكمل شغل Canva.", department:"Bany Studio", employeeID:"e7", score:82),
     ]
 
     static let seedTasks: [TaskItem] = [
         .init(title:"اعتماد حلقة Roanoke عند استئناف النشر", department:"The Strange Past", needsApproval:true),
-        .init(title:"إكمال بناء IPA لتطبيق Jazan", department:"التطبيقات"),
-        .init(title:"متابعة موافقة الإجازة", department:"الإدارة والإجازة"),
+        .init(title:"تعديلات مدير فرع جازان بعد تجربة مصعب", department:"التطبيقات"),
+        .init(title:"إعادة بناء تطبيق الشركة لاعتماد تصميم المكتب", department:"التطبيقات"),
         .init(title:"موافقة فيديو Nocturne Drift القادم", department:"Nocturne Drift", needsApproval:true),
     ]
 }
@@ -148,11 +145,11 @@ final class CompanyStore: ObservableObject {
         animationsOn = UserDefaults.standard.object(forKey:"animationsOn") as? Bool ?? true
         if let data = UserDefaults.standard.data(forKey:key),
            let decoded = try? JSONDecoder().decode([TaskItem].self, from:data) {
-            tasks = decoded
+            tasks = decoded.filter { $0.department != "الإدارة والإجازة" }
         } else { tasks = CompanyData.seedTasks }
         if let data = UserDefaults.standard.data(forKey:ideasKey),
            let decoded = try? JSONDecoder().decode([IdeaItem].self, from:data) {
-            ideas = decoded
+            ideas = decoded.filter { $0.department != "الإدارة والإجازة" }
         } else { ideas = CompanyData.seedIdeas }
         if let data = UserDefaults.standard.data(forKey:overridesKey),
            let decoded = try? JSONDecoder().decode([String: EmployeeOverride].self, from:data) {
@@ -314,16 +311,12 @@ extension CompanyData {
             kpi:"واقف بأمر مصعب"),
         "e11": .init(expertise:"تطوير تطبيقات iOS أصلية SwiftUI", ownership:"يدير تطبيقات مصعب للآيفون",
             responsibilities:["تطبيقات أصلية كل شيء داخلها","تصميم Apple وعربي RTL","IPA غير موقع يوقعه مصعب"],
-            works:["تطبيق الداشبورد مثبت وشغال","تطبيق شركة مصعب هذا"],
-            kpi:"تطبيقان أصليان"),
+            works:["تطبيق شركة مصعب مثبت والمزامنة المباشرة شغالة","إعادة تصميم المكتب مدفوعة وتنتظر إعادة البناء"],
+            kpi:"التصميم الجديد بانتظار الاعتماد"),
         "e12": .init(expertise:"بناء IPA عبر GitHub Actions وCodemagic", ownership:"تدير خطوط بناء التطبيقات",
             responsibilities:["سباق أجهزة macOS للبناء","التبديل لخدمة بديلة عند الازدحام","تسليم رابط IPA فور ظهوره"],
-            works:["IPA الداشبورد سُلّم وثُبّت","ملف Codemagic لتطبيق Jazan جاهز"],
-            kpi:"IPA تطبيق Jazan قيد البناء"),
-        "e13": .init(expertise:"إجراءات إجازات وأوراق رسمية", ownership:"يدير ملف إجازة مصعب",
-            responsibilities:["نموذج الإجازة الموقع","متابعة موافقة إدارة الصيانة","تذكير المتابعة في موعده"],
-            works:["طلب إجازة 25 فبراير - 16 مارس 2027 أُرسل","رصيد إجازة متبقٍ 63 يوماً"],
-            kpi:"الموافقة قيد الانتظار، متابعة 31 ديسمبر"),
+            works:["مدير فرع جازان بُني عبر Codemagic ووُقّع وثُبّت وشغال","مصعب يجرّب التطبيق ويجهّز تعديلاته"],
+            kpi:"جازان شغال، التعديلات بعد التجربة"),
         "e14": .init(expertise:"تنسيق موافقات وجدولة أعمال", ownership:"تدير لوحة موافقات مصعب",
             responsibilities:["لا نشر بدون اعتماد مصعب","تجميع القرارات المعلقة","تذكير واحد مجمع لا إزعاج متكرر"],
             works:["لوحة أفكار وموافقات داخل التطبيق","تنظيم أقسام الشركة"],
@@ -348,10 +341,6 @@ extension CompanyData {
             responsibilities:["فحص قص وتداخل وخروج عن الإطار","فحص صوت ومزامنة وحقائق","لا ادعاء جودة قبل اعتماد مصعب"],
             works:["قائمة فحص جودة ثابتة","فحص اتجاه الحركة وغلاف الشبكة"],
             kpi:"صفر فيديو يصل مصعب بدون فحص"),
-        "e20": .init(expertise:"تنظيم حسابات وخدمة عملاء", ownership:"تدير حسابات المشاريع وروابطها",
-            responsibilities:["حساب محفوظ واحد لكل خدمة وتنبيه قبل الاستبدال","روابط البايو خطوات مصعب داخل التطبيق","لا خلط بين حسابات المشاريع"],
-            works:["حسابا تيك توك موثقان بقناتيهما","قائمة حسابات الشركة كاملة"],
-            kpi:"لا خلط بين المشاريع"),
     ]
 }
 
@@ -475,7 +464,7 @@ extension CompanyStore {
             }
         }
         if let remote = payload.tasks {
-            let localPending = tasks.filter { $0.pendingSync == true }
+            let localPending = tasks.filter { $0.pendingSync == true && $0.department != "الإدارة والإجازة" }
             let remoteTasks = remote
                 .filter { rt in !localPending.contains(where: { $0.title == rt.title }) }
                 .map { rt in TaskItem(id: rt.id.flatMap(UUID.init(uuidString:)) ?? UUID(),
@@ -486,7 +475,7 @@ extension CompanyStore {
             tasks = localPending + remoteTasks
         }
         if let remote = payload.ideas {
-            let localPending = ideas.filter { $0.pendingSync == true }
+            let localPending = ideas.filter { $0.pendingSync == true && $0.department != "الإدارة والإجازة" }
             let remoteIdeas = remote
                 .filter { ri in !localPending.contains(where: { $0.title == ri.title }) }
                 .map { ri in IdeaItem(id: ri.id.flatMap(UUID.init(uuidString:)) ?? UUID(),
