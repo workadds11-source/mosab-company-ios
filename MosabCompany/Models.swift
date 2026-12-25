@@ -237,7 +237,7 @@ final class CompanyStore: ObservableObject {
         let phrases: [String]
         if let remote = emp.liveProgress, emp.status == .working {
             let elapsed = lastSync.map { Date().timeIntervalSince($0) / 120 } ?? 0
-            return min(99, remote + min(4, max(0, elapsed)))
+            return "أشتغل الحين ⚡ \(Int(min(99, remote + min(4, max(0, elapsed)))))٪"
         }
         switch emp.status {
         case .working: phrases = ["أشتغل الحين ⚡", "قربت أخلّص", "فحص الجودة ✓", "أراجع التفاصيل"]
