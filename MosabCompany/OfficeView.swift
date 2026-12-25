@@ -17,7 +17,7 @@ struct OfficeView: View {
                 .padding()
             }
             .refreshable { await store.syncNow() }
-            .background(Theme.navy.opacity(0.06))
+            .premiumBackground()
             .navigationTitle("شركة مصعب")
             .sheet(item: $selected) { emp in EmployeeDetail(employee: emp) }
         }
@@ -37,8 +37,8 @@ struct OfficeView: View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(isNight ? "مساء الشركة 🌙" : "صباح الشركة ☀️").font(.title2.bold())
-                    Text(riyadhTime(timeline.date)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(isNight ? "مساء الشركة 🌙" : "صباح الشركة ☀️").font(.title2.bold()).foregroundStyle(.white)
+                    Text(riyadhTime(timeline.date)).font(.subheadline).foregroundStyle(.white.opacity(0.7))
                     HStack(spacing: 6) {
                         Circle().fill(store.isLive ? .green : .orange).frame(width: 8, height: 8)
                         Text(store.isSyncing ? "جارٍ المزامنة…" : store.syncNote)
@@ -46,21 +46,21 @@ struct OfficeView: View {
                             .foregroundStyle(store.isLive ? .green : .orange)
                     }
                     Text(store.lastSyncText + (store.pendingSyncCount > 0 ? " • \(store.pendingSyncCount) بانتظار المزامنة" : ""))
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption2).foregroundStyle(.white.opacity(0.6))
                 }
                 Spacer()
                 VStack {
                     Text("\(store.effectiveEmployees.filter { $0.status == .working }.count)")
                         .font(.title.bold()).foregroundStyle(.green)
-                    Text("شغالين الحين").font(.caption)
+                    Text("شغالين الحين").font(.caption).foregroundStyle(.white.opacity(0.7))
                 }
                 VStack {
                     Text("\(store.ideas.filter { $0.state == "pending" }.count)")
                         .font(.title.bold()).foregroundStyle(.orange)
-                    Text("أفكار تنتظرك").font(.caption)
+                    Text("أفكار تنتظرك").font(.caption).foregroundStyle(.white.opacity(0.7))
                 }
             }
-            .padding().background(.background, in: RoundedRectangle(cornerRadius: 20))
+            .padding(18).glassCard(radius: 28)
         }
     }
 
@@ -134,8 +134,9 @@ struct OfficeView: View {
             }
         }
         .frame(height: 660)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.gold.opacity(0.55), lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Theme.gold.opacity(0.55), lineWidth: 1))
+        .shadow(color: .black.opacity(0.4), radius: 16, y: 8)
         .overlay(alignment: .topLeading) {
             if zoom > 1.05 {
                 Text("اضغط مرتين للرجوع")
@@ -570,14 +571,13 @@ struct OfficeView: View {
                 if active.indices.contains(idx) {
                     let emp = active[idx]
                     Text("\(emp.name) (\(store.dept(emp.departmentID).name)): \(emp.task)")
-                        .font(.caption).lineLimit(2)
+                        .font(.caption).foregroundStyle(.white.opacity(0.9)).lineLimit(2)
                 } else {
-                    Text("لا نشاط حالياً").font(.caption)
+                    Text("لا نشاط حالياً").font(.caption).foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer()
             }
-            .padding(10)
-            .background(.background, in: RoundedRectangle(cornerRadius: 14))
+            .padding(14).glassCard()
         }
     }
 
@@ -588,13 +588,12 @@ struct OfficeView: View {
                     .foregroundStyle(s.color)
             }
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 8)
-        .background(.background, in: RoundedRectangle(cornerRadius: 14))
+        .frame(maxWidth: .infinity).padding(.vertical, 12).glassCard()
     }
 
     private var employeeStrip: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("الفريق — اضغط على أي موظف").font(.headline)
+            Text("الفريق — اضغط على أي موظف").font(.headline).foregroundStyle(Theme.goldLight)
             ForEach(store.effectiveEmployees) { emp in
                 Button { selected = emp } label: {
                     HStack(spacing: 12) {
@@ -602,17 +601,17 @@ struct OfficeView: View {
                             .frame(width: 42, height: 42)
                             .overlay(Text(emp.initials).bold().foregroundStyle(.white))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(emp.name).font(.body.bold()).foregroundStyle(.primary)
+                            Text(emp.name).font(.body.bold()).foregroundStyle(.white)
                             Text("\(emp.role) • \(store.dept(emp.departmentID).name)")
-                                .font(.caption).foregroundStyle(.secondary)
-                            Text(CompanyData.profile(emp).expertise).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-                            Text(emp.task).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                                .font(.caption).foregroundStyle(.white.opacity(0.65))
+                            Text(CompanyData.profile(emp).expertise).font(.caption2).foregroundStyle(Theme.goldLight.opacity(0.9)).lineLimit(1)
+                            Text(emp.task).font(.caption2).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
                         }
                         Spacer()
                         Label(emp.status.rawValue, systemImage: emp.status.icon)
                             .font(.caption.bold()).foregroundStyle(emp.status.color)
                     }
-                    .padding(10).background(.background, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(14).glassCard()
                 }
                 .buttonStyle(.plain)
             }
@@ -626,77 +625,116 @@ struct EmployeeDetail: View {
     @Environment(\.dismiss) var dismiss
     var body: some View {
         let emp = store.effective(employee)
+        let profile = CompanyData.profile(emp)
         NavigationStack {
-            List {
-                Section {
-                    HStack(spacing: 14) {
-                        Circle().fill(store.dept(emp.departmentID).color)
-                            .frame(width: 64, height: 64)
-                            .overlay(Text(emp.initials).font(.title.bold()).foregroundStyle(.white))
-                        VStack(alignment: .leading) {
-                            Text(emp.name).font(.title2.bold())
-                            Text(emp.role).foregroundStyle(.secondary)
-                            Label(emp.status.rawValue, systemImage: emp.status.icon)
-                                .foregroundStyle(emp.status.color).bold()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(spacing: 16) {
+                        ZStack {
+                            Circle().fill(store.dept(emp.departmentID).color.opacity(0.30)).frame(width: 78, height: 78)
+                            Text(emp.initials).font(.largeTitle.bold()).foregroundStyle(.white)
+                            Circle().fill(emp.status.color).frame(width: 16, height: 16)
+                                .overlay(Circle().stroke(Theme.navy, lineWidth: 2))
+                                .offset(x: 28, y: 28)
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(emp.name).font(.title.bold()).foregroundStyle(.white)
+                            Text(emp.role).font(.subheadline.bold()).foregroundStyle(Theme.goldLight)
+                            Text(store.dept(emp.departmentID).name).font(.caption).foregroundStyle(.white.opacity(0.65))
+                            Chip(text: emp.status.rawValue, icon: emp.status.icon, color: emp.status.color)
+                        }
+                        Spacer()
+                        TimelineView(.animation(minimumInterval: 0.5, paused: !store.animationsOn)) { timeline in
+                            ProgressRing(progress: store.liveProgress(emp, time: timeline.date.timeIntervalSinceReferenceDate),
+                                         color: emp.status == .working ? .green : emp.status.color, size: 64)
                         }
                     }
-                }
-                Section("القسم") { Text(store.dept(emp.departmentID).name) }
-                Section("خبرته ويدير إيش") {
-                    let profile = CompanyData.profile(emp)
-                    LabeledContent("الخبرة", value: profile.expertise)
-                    LabeledContent("يدير", value: profile.ownership)
-                    LabeledContent("مؤشر الأداء", value: profile.kpi)
-                }
-                Section("مسؤولياته") {
-                    ForEach(CompanyData.profile(emp).responsibilities, id: \.self) { item in
-                        Label(item, systemImage: "checkmark.circle")
+                    .padding(18).glassCard(radius: 28)
+
+                    card("الخبرة ويدير إيش", icon: "star.fill") {
+                        flowChips(profile.expertise)
+                        row("يدير", profile.ownership)
+                        row("مؤشر الأداء", profile.kpi)
                     }
-                }
-                Section("أعماله ومخرجاته") {
-                    ForEach(CompanyData.profile(emp).works, id: \.self) { item in
-                        Label(item, systemImage: "doc.text.fill")
-                    }
-                }
-                Section("يسوي الحين — مباشر") {
-                    Text(emp.task)
-                    TimelineView(.animation(minimumInterval: 0.25, paused: !store.animationsOn)) { timeline in
-                        let t = timeline.date.timeIntervalSinceReferenceDate
-                        let progress = store.liveProgress(emp, time: t)
-                        VStack(alignment: .leading, spacing: 6) {
-                            ProgressView(value: progress, total: 100)
-                                .tint(emp.status == .working ? .green : .orange)
-                            Text(emp.status == .working
-                                 ? "التقدم \(Int(progress))٪ ويزيد وهو شغال"
-                                 : "التقدم \(Int(progress))٪")
-                                .font(.caption).foregroundStyle(.secondary)
+                    card("مسؤولياته", icon: "checkmark.circle.fill") {
+                        ForEach(profile.responsibilities, id: \.self) { item in
+                            Label(item, systemImage: "checkmark.circle").foregroundStyle(.white.opacity(0.9))
                         }
                     }
-                }
-                Section("الخطوة الجاية") { Text(emp.nextStep) }
-                let pending = store.ideas.filter { $0.employeeID == emp.id && $0.state == "pending" }
-                if !pending.isEmpty {
-                    Section("فكرة تنتظر موافقتك") {
-                        ForEach(pending) { idea in
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(idea.title).bold()
-                                Text(idea.detail).font(.caption).foregroundStyle(.secondary)
-                                Text("نسبة النجاح المتوقعة \(idea.score)٪")
-                                    .font(.caption.bold()).foregroundStyle(.orange)
-                                HStack {
-                                    Button("اعتماد ✅") { store.approveIdea(idea) }
-                                        .buttonStyle(.borderedProminent)
-                                    Button("رفض") { store.rejectIdea(idea) }
-                                        .buttonStyle(.bordered)
+                    card("أعماله ومخرجاته", icon: "doc.text.fill") {
+                        ForEach(profile.works, id: \.self) { item in
+                            Label(item, systemImage: "doc.text.fill").foregroundStyle(.white.opacity(0.9))
+                        }
+                    }
+                    card("يسوي الحين — مباشر", icon: "bolt.fill") {
+                        Text(emp.task).foregroundStyle(.white)
+                        TimelineView(.animation(minimumInterval: 0.25, paused: !store.animationsOn)) { timeline in
+                            let progress = store.liveProgress(emp, time: timeline.date.timeIntervalSinceReferenceDate)
+                            VStack(alignment: .leading, spacing: 6) {
+                                ProgressView(value: progress, total: 100)
+                                    .tint(emp.status == .working ? .green : .orange)
+                                Text("التقدم \(Int(progress))٪" + (emp.status == .working ? " ويزيد وهو شغال" : ""))
+                                    .font(.caption).foregroundStyle(.white.opacity(0.65))
+                            }
+                        }
+                        row("الخطوة الجاية", emp.nextStep)
+                    }
+                    let pending = store.ideas.filter { $0.employeeID == emp.id && $0.state == "pending" }
+                    if !pending.isEmpty {
+                        card("فكرة تنتظر موافقتك", icon: "lightbulb.fill") {
+                            ForEach(pending) { idea in
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        Text(idea.title).font(.headline).foregroundStyle(.white)
+                                        Spacer()
+                                        ProgressRing(progress: Double(idea.score), size: 50)
+                                    }
+                                    Text(idea.detail).font(.caption).foregroundStyle(.white.opacity(0.75))
+                                    HStack(spacing: 12) {
+                                        Button("اعتماد ✅") { store.approveIdea(idea) }
+                                            .buttonStyle(.borderedProminent).tint(.green)
+                                        Button("رفض") { store.rejectIdea(idea) }
+                                            .buttonStyle(.bordered).tint(.red)
+                                    }
                                 }
                             }
                         }
                     }
                 }
+                .padding()
             }
+            .premiumBackground()
             .navigationTitle(emp.name)
             .toolbar { Button("تم") { dismiss() } }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private func card<Content: View>(_ title: String, icon: String,
+                                     @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(title, systemImage: icon).font(.headline).foregroundStyle(Theme.goldLight)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16).glassCard(radius: 28)
+    }
+    private func row(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.caption.bold()).foregroundStyle(.white.opacity(0.55))
+            Text(value).foregroundStyle(.white.opacity(0.92))
+        }
+    }
+    private func flowChips(_ expertise: String) -> some View {
+        let parts = expertise.split(separator: " ").map(String.init)
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("الخبرة").font(.caption.bold()).foregroundStyle(.white.opacity(0.55))
+            Text(expertise).foregroundStyle(.white.opacity(0.92))
+            HStack(spacing: 6) {
+                ForEach(Array(parts.prefix(3).enumerated()), id: \.offset) { _, part in
+                    Chip(text: part, color: .cyan)
+                }
+            }
+        }
     }
 }

@@ -251,8 +251,67 @@ final class CompanyStore: ObservableObject {
 }
 
 enum Theme {
-    static let navy = Color(red:0.04, green:0.08, blue:0.16)
-    static let gold = Color(red:0.83, green:0.69, blue:0.22)
+    static let navy = Color(red: 0.043, green: 0.071, blue: 0.149) // #0B1226
+    static let navySoft = Color(red: 0.075, green: 0.110, blue: 0.220)
+    static let gold = Color(red: 0.85, green: 0.68, blue: 0.25)
+    static let goldLight = Color(red: 0.96, green: 0.83, blue: 0.45)
+    static var background: LinearGradient {
+        LinearGradient(colors: [navy, navySoft, navy], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
+
+struct GlassCard: ViewModifier {
+    var radius: CGFloat = 24
+    func body(content: Content) -> some View {
+        content
+            .background(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(Color.white.opacity(0.07))
+                    .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous)
+                        .stroke(LinearGradient(colors: [Theme.gold.opacity(0.45), Color.white.opacity(0.10)],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
+            )
+    }
+}
+extension View {
+    func glassCard(radius: CGFloat = 24) -> some View { modifier(GlassCard(radius: radius)) }
+    func premiumBackground() -> some View {
+        background(Theme.background.ignoresSafeArea())
+            .preferredColorScheme(.dark)
+    }
+}
+
+struct ProgressRing: View {
+    var progress: Double
+    var color: Color = Theme.gold
+    var size: CGFloat = 54
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.white.opacity(0.14), lineWidth: 6)
+            Circle().trim(from: 0, to: min(1, max(0, progress / 100)))
+                .stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Text("\(Int(progress))٪").font(.caption.bold()).foregroundStyle(.white)
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+struct Chip: View {
+    var text: String
+    var icon: String? = nil
+    var color: Color = Theme.gold
+    var body: some View {
+        HStack(spacing: 4) {
+            if let icon { Image(systemName: icon).font(.caption2.bold()) }
+            Text(text).font(.caption.bold())
+        }
+        .foregroundStyle(color)
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(color.opacity(0.14), in: Capsule())
+        .overlay(Capsule().stroke(color.opacity(0.35), lineWidth: 0.7))
+    }
 }
 
 struct EmployeeProfile {
