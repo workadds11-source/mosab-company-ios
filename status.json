@@ -1,0 +1,269 @@
+{
+  "updatedAt": "2026-12-25T03:17:00+03:00",
+  "departments": [
+    {
+      "id": "manager",
+      "status": "شغال",
+      "summary": "القرارات والموافقات النهائية عند مصعب.",
+      "nextStep": "مراجعة لوحة الموافقات."
+    },
+    {
+      "id": "strange",
+      "status": "واقف",
+      "summary": "النشر واقف بأمر مصعب منذ 24 ديسمبر. حلقة Roanoke جاهزة وغير منشورة، ودبلجة Bonnie & Clyde غير مؤهلة.",
+      "nextStep": "لا نشر حتى يقول مصعب استأنف."
+    },
+    {
+      "id": "nocturne",
+      "status": "شغال",
+      "summary": "شورت يومي وفيديو طويل كل يومين إلى ثلاثة، بموافقة مصعب قبل النشر.",
+      "nextStep": "فيديو اليوم ومتابعة الميزات المتقدمة."
+    },
+    {
+      "id": "canva",
+      "status": "واقف",
+      "summary": "10 قوالب منشورة كمعرض، طلب Canva Creators قيد المراجعة. العمل واقف منذ 25 ديسمبر حتى يقول مصعب.",
+      "nextStep": "انتظار أمر الاستئناف."
+    },
+    {
+      "id": "kdp",
+      "status": "واقف",
+      "summary": "كتاب Capybara اكتمل ولم يُرفع. المشروع واقف بأمر مصعب.",
+      "nextStep": "لا عمل حتى الاستئناف."
+    },
+    {
+      "id": "apps",
+      "status": "ينتظر موافقة",
+      "summary": "تطبيق الداشبورد مثبت وشغال. تطبيق Jazan ينتظر بناء IPA عبر GitHub أو Codemagic. تطبيق الشركة صار مرتبطاً مباشرة بالمشاريع.",
+      "nextStep": "إكمال ربط Codemagic أو نجاح بناء GitHub، ودفع مستودع تطبيق الشركة."
+    },
+    {
+      "id": "admin",
+      "status": "ينتظر موافقة",
+      "summary": "طلب إجازة 25 فبراير إلى 16 مارس 2027 أُرسل، وموافقة إدارة الصيانة قيد الانتظار.",
+      "nextStep": "متابعة الموافقة في 31 ديسمبر."
+    },
+    {
+      "id": "coffee",
+      "status": "استراحة",
+      "summary": "الموظفون الواقفون أو في استراحة يجتمعون هنا.",
+      "nextStep": "—"
+    }
+  ],
+  "employees": [
+    {
+      "id": "e1",
+      "status": "واقف",
+      "task": "حلقة Roanoke جاهزة وغير منشورة",
+      "nextStep": "انتظار أمر الاستئناف",
+      "progress": 0
+    },
+    {
+      "id": "e2",
+      "status": "استراحة",
+      "task": "لا مونتاج جديد أثناء الوقف",
+      "nextStep": "استراحة في الكوفي",
+      "progress": 45
+    },
+    {
+      "id": "e3",
+      "status": "ينتظر موافقة",
+      "task": "دبلجة Bonnie & Clyde غير مؤهلة",
+      "nextStep": "إعادة فحص لاحقة",
+      "progress": 78
+    },
+    {
+      "id": "e4",
+      "status": "شغال",
+      "task": "فيديو نوم طويل جديد",
+      "nextStep": "عرضه على مصعب قبل النشر",
+      "progress": 64
+    },
+    {
+      "id": "e5",
+      "status": "شغال",
+      "task": "مشهد ليلي والمطر نازل لتحت",
+      "nextStep": "فحص الجودة",
+      "progress": 71
+    },
+    {
+      "id": "e6",
+      "status": "شغال",
+      "task": "شورت اليوم مع دعوة للفيديو الكامل",
+      "nextStep": "موافقة مصعب",
+      "progress": 83
+    },
+    {
+      "id": "e7",
+      "status": "واقف",
+      "task": "10 قوالب عربية منشورة كمعرض",
+      "nextStep": "واقفة حتى أمر مصعب",
+      "progress": 0
+    },
+    {
+      "id": "e8",
+      "status": "واقف",
+      "task": "حزمة Gumroad جاهزة بسعر 19 دولار",
+      "nextStep": "إنشاء الحساب عند الاستئناف",
+      "progress": 0
+    },
+    {
+      "id": "e9",
+      "status": "استراحة",
+      "task": "50 رسمة Capybara مكتملة",
+      "nextStep": "استراحة",
+      "progress": 45
+    },
+    {
+      "id": "e10",
+      "status": "واقف",
+      "task": "الكتاب لم يُرفع",
+      "nextStep": "انتظار الاستئناف",
+      "progress": 0
+    },
+    {
+      "id": "e11",
+      "status": "شغال",
+      "task": "تطبيق الشركة المرتبط مباشرة بالمشاريع",
+      "nextStep": "بناء IPA وتوقيعه",
+      "progress": 90
+    },
+    {
+      "id": "e12",
+      "status": "ينتظر موافقة",
+      "task": "IPA تطبيق Jazan",
+      "nextStep": "Codemagic أو GitHub",
+      "progress": 78
+    },
+    {
+      "id": "e13",
+      "status": "ينتظر موافقة",
+      "task": "موافقة إدارة الصيانة على الإجازة",
+      "nextStep": "متابعة 31 ديسمبر",
+      "progress": 78
+    },
+    {
+      "id": "e14",
+      "status": "شغال",
+      "task": "تنظيم موافقات مصعب",
+      "nextStep": "لوحة المهام",
+      "progress": 57
+    },
+    {
+      "id": "e15",
+      "status": "شغال",
+      "task": "أرقام القنوات الصادقة",
+      "nextStep": "تقرير عند الطلب",
+      "progress": 49
+    },
+    {
+      "id": "e16",
+      "status": "استراحة",
+      "task": "بنك حلقات تاريخية",
+      "nextStep": "استراحة ألعاب",
+      "progress": 45
+    },
+    {
+      "id": "e17",
+      "status": "استراحة",
+      "task": "موسيقى أصلية هادئة",
+      "nextStep": "كوفي",
+      "progress": 45
+    },
+    {
+      "id": "e18",
+      "status": "استراحة",
+      "task": "هوية Bany Studio كحلي وذهبي",
+      "nextStep": "استراحة",
+      "progress": 45
+    },
+    {
+      "id": "e19",
+      "status": "شغال",
+      "task": "فحص كل مشهد قبل العرض",
+      "nextStep": "لا نشر بدون موافقة",
+      "progress": 66
+    },
+    {
+      "id": "e20",
+      "status": "استراحة",
+      "task": "تنظيم الحسابات",
+      "nextStep": "كوفي",
+      "progress": 45
+    }
+  ],
+  "tasks": [
+    {
+      "title": "اعتماد حلقة Roanoke عند استئناف النشر",
+      "department": "The Strange Past",
+      "done": false,
+      "needsApproval": true
+    },
+    {
+      "title": "إكمال بناء IPA لتطبيق Jazan",
+      "department": "التطبيقات",
+      "done": false,
+      "needsApproval": false
+    },
+    {
+      "title": "دفع مستودع تطبيق الشركة وبناء IPA",
+      "department": "التطبيقات",
+      "done": false,
+      "needsApproval": false
+    },
+    {
+      "title": "متابعة موافقة الإجازة",
+      "department": "الإدارة والإجازة",
+      "done": false,
+      "needsApproval": false
+    },
+    {
+      "title": "موافقة فيديو Nocturne Drift القادم",
+      "department": "Nocturne Drift",
+      "done": false,
+      "needsApproval": true
+    }
+  ],
+  "ideas": [
+    {
+      "title": "حلقة تاريخية جديدة بعد الاستئناف",
+      "detail": "موضوع فايرل من بنك الحلقات، لا إنتاج ولا نشر حتى يقول مصعب استأنف.",
+      "department": "The Strange Past",
+      "employeeID": "e1",
+      "score": 88,
+      "state": "pending"
+    },
+    {
+      "title": "فيديو نوم بمشهد مطر جديد",
+      "detail": "مشهد ليلي أصلي والمطر نازل لتحت، يعرض على مصعب قبل النشر.",
+      "department": "Nocturne Drift",
+      "employeeID": "e4",
+      "score": 96,
+      "state": "pending"
+    },
+    {
+      "title": "شورت نوم يومي إضافي",
+      "detail": "شورت 9:16 مع دعوة للفيديو الكامل ورابطه في الوصف.",
+      "department": "Nocturne Drift",
+      "employeeID": "e6",
+      "score": 91,
+      "state": "pending"
+    },
+    {
+      "title": "إكمال ربط Codemagic لبناء IPA",
+      "detail": "ربط مستودع Jazan وتشغيل بناء ios-unsigned.",
+      "department": "التطبيقات",
+      "employeeID": "e12",
+      "score": 94,
+      "state": "pending"
+    },
+    {
+      "title": "حزمة قوالب عربية جديدة",
+      "detail": "واقفة حتى يقول مصعب نكمل شغل Canva.",
+      "department": "Bany Studio",
+      "employeeID": "e7",
+      "score": 82,
+      "state": "pending"
+    }
+  ]
+}

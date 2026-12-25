@@ -1,0 +1,46 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000064 /* MosabCompanyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C8 /* MosabCompanyApp.swift */; };
+		000000000000000000000065 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C9 /* Models.swift */; };
+		000000000000000000000066 /* OfficeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CA /* OfficeView.swift */; };
+		000000000000000000000067 /* OtherViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CB /* OtherViews.swift */; };
+		00000000000000000000006E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D2 /* Assets.xcassets */; };
+		0000000000000000000000C8 /* MosabCompanyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosabCompanyApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000C9 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		0000000000000000000000CA /* OfficeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficeView.swift; sourceTree = "<group>"; };
+		0000000000000000000000CB /* OtherViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherViews.swift; sourceTree = "<group>"; };
+		0000000000000000000000D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000000000DC /* MosabCompany.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MosabCompany.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000012C = {isa = PBXGroup; children = (000000000000000000000136, 000000000000000000000140); sourceTree = "<group>"; };
+		000000000000000000000136 /* MosabCompany */ = {isa = PBXGroup; children = (0000000000000000000000C8, 0000000000000000000000C9, 0000000000000000000000CA, 0000000000000000000000CB, 0000000000000000000000D2); path = MosabCompany; sourceTree = "<group>"; };
+		000000000000000000000140 /* Products */ = {isa = PBXGroup; children = (0000000000000000000000DC); name = Products; sourceTree = "<group>"; };
+		000000000000000000000190 /* MosabCompany */ = {
+			isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000258;
+			buildPhases = (0000000000000000000001F4, 0000000000000000000001FE);
+			buildRules = (); dependencies = (); name = MosabCompany;
+			productName = MosabCompany; productReference = 0000000000000000000000DC;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; TargetAttributes = {000000000000000000000190 = {CreatedOnToolsVersion = 15.0;};};};
+			buildConfigurationList = 000000000000000000000262; compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar; hasScannedForEncodings = 0;
+			knownRegions = (ar, Base); mainGroup = 00000000000000000000012C;
+			productRefGroup = 000000000000000000000140; projectDirPath = ""; projectRoot = "";
+			targets = (000000000000000000000190);
+		};
+		0000000000000000000001F4 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000064, 000000000000000000000065, 000000000000000000000066, 000000000000000000000067); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000000001FE /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000006E); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000026C /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_OPTIMIZATION_LEVEL = -Onone;}; name = Debug; };
+		00000000000000000000026D /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_COMPILATION_MODE = wholemodule;}; name = Release; };
+		000000000000000000000276 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchStoryboardName = ""; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.company; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Debug; };
+		000000000000000000000277 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchStoryboardName = ""; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.company; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Release; };
+		000000000000000000000258 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000276, 000000000000000000000277); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000262 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000026C, 00000000000000000000026D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 000000000000000000000001;
+}
